@@ -92,13 +92,13 @@ def save_evaluation(command, plan, validation, model):
         while choice not in choices:
             choice = input("Choose Accept, Edit, or Reject [a/e/r]: ").strip().lower()
         review_action = choices[choice]
-    if review_action == "accept":
+    if review_action == "accept" and critique is not None:
         # Explicit review adopts both fields, not just the machine's verdict.
         accepted, feedback = critique.accepted, critique.feedback
         feedback_source = "critic"
     else:
         editing = review_action == "edit"
-        default = critique.accepted if editing else None
+        default = critique.accepted if editing and critique is not None else None
         suffix = ("Y/n" if default else "y/N") if editing else "y/n"
         answer = input(f"Accept plan? [{suffix}]: ").strip().lower()
         while answer not in {"y", "yes", "n", "no"} and not (editing and answer == ""):
@@ -106,7 +106,7 @@ def save_evaluation(command, plan, validation, model):
         accepted = default if answer == "" else answer in {"y", "yes"}
         prompt = "Feedback [Enter to keep Gemini's text]: " if editing else "Feedback: "
         feedback = input(prompt).strip()
-        if editing and not feedback:
+        if editing and not feedback and critique is not None:
             feedback = critique.feedback
         while not accepted and not feedback:
             feedback = input("Feedback is required for a rejected plan: ").strip()
