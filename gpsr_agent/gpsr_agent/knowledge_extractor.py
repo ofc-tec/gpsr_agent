@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Literal
@@ -251,6 +252,7 @@ def main():
         history = DEFAULT_KNOWLEDGE.parent / "knowledge_proposals.jsonl"
         if history.exists():
             context["previous_proposals"] = [json.loads(line) for line in history.read_text(encoding="utf-8").splitlines() if line.strip()]
+        print("Knowledge extractor is analyzing reviewed feedback…", file=sys.stderr, flush=True)
         result = build_agent().invoke({"messages": [{"role": "user", "content": json.dumps(context)}]},
                                       config={"recursion_limit": 30})
         proposals = Proposals.model_validate(result["structured_response"])

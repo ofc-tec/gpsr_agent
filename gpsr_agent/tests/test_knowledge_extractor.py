@@ -56,9 +56,9 @@ EVALUATIONS = [{"id": "evaluation_001", "accepted": False,
 def test_feedback_persistence_and_flag(knowledge, monkeypatch, answer):
     monkeypatch.setattr(agent, "DEFAULT_KNOWLEDGE", knowledge)
     plan = {"command": "say hello", "steps": [{"action": "say", "args": {"text": "hello"}}]}
-    fake = SimpleNamespace(invoke=lambda request: {
+    fake = SimpleNamespace(stream=lambda request, *, stream_mode: [{
         "messages": [AIMessage(content=json.dumps(plan))]
-    })
+    }])
     with patch("sys.argv", ["gpsr-agent", "--feedback", "say hello"]):
         with patch("builtins.input", side_effect=["reject", answer, "Wrong greeting"]):
             agent.run_cli(fake, "test:model")
@@ -77,7 +77,7 @@ def test_feedback_persistence_and_flag(knowledge, monkeypatch, answer):
 def test_normal_run_does_not_prompt_or_save(knowledge, monkeypatch):
     monkeypatch.setattr(agent, "DEFAULT_KNOWLEDGE", knowledge)
     plan = {"command": "hello", "steps": []}
-    fake = SimpleNamespace(invoke=lambda _: {"messages": [AIMessage(content=json.dumps(plan))]})
+    fake = SimpleNamespace(stream=lambda _, *, stream_mode: [{"messages": [AIMessage(content=json.dumps(plan))]}])
     with patch("sys.argv", ["gpsr-agent", "hello"]), patch("builtins.input") as prompt:
         agent.run_cli(fake)
     prompt.assert_not_called()
@@ -87,7 +87,7 @@ def test_normal_run_does_not_prompt_or_save(knowledge, monkeypatch):
 def test_feedback_includes_invalid_final_result(knowledge, monkeypatch):
     monkeypatch.setattr(agent, "DEFAULT_KNOWLEDGE", knowledge)
     plan = {"command": "x", "steps": [{"action": "teleport", "args": {}}]}
-    fake = SimpleNamespace(invoke=lambda _: {"messages": [AIMessage(content=json.dumps(plan))]})
+    fake = SimpleNamespace(stream=lambda _, *, stream_mode: [{"messages": [AIMessage(content=json.dumps(plan))]}])
     with patch("sys.argv", ["gpsr-agent", "x", "--feedback"]):
         with patch("builtins.input", side_effect=["reject", "n", "Unsupported action"]):
             agent.run_cli(fake, "test:model")

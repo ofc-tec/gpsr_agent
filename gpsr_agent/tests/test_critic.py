@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
-from langchain_core.messages import AIMessage
+from langchain_core.messages import AIMessage, ToolMessage
 
 from gpsr_agent import agent, critic
 from gpsr_agent.knowledge_extractor import read_evaluations
@@ -43,11 +43,26 @@ def test_independent_structured_critic(accepted, override, monkeypatch):
     assert json.loads(request["messages"][0]["content"]) == payload
 
 
-def test_without_feedback_never_invokes_critic(tmp_path, monkeypatch):
+def test_without_feedback_streams_progress_without_invoking_critic(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(agent, "DEFAULT_KNOWLEDGE", tmp_path / "knowledge")
     monkeypatch.setattr("sys.argv", ["gpsr-agent", "say hello"])
     plan = {"command": "say hello", "steps": []}
-    planner = SimpleNamespace(invoke=lambda _: {"messages": [AIMessage(content=json.dumps(plan))]})
+    def stream(request, *, stream_mode):
+        assert stream_mode == "values"
+        assert "Planner is generating a plan" in capsys.readouterr().err
+        messages = request["messages"]
+        yield {"messages": messages}
+        call = AIMessage(content="", tool_calls=[{"name": "check_plan", "args": {}, "id": "check"}])
+        messages = [*messages, call]
+        yield {"messages": messages}
+        assert capsys.readouterr().err == "Tool: check_plan\n"
+        checked = ToolMessage(content='{"valid": true}', name="check_plan", tool_call_id="check")
+        messages = [*messages, checked]
+        yield {"messages": messages}
+        assert capsys.readouterr().err == "Validation: passed\n"
+        yield {"messages": [*messages, AIMessage(content=json.dumps(plan))]}
+
+    planner = SimpleNamespace(stream=stream)
     with patch.object(agent, "evaluate_plan") as evaluate, patch("builtins.input") as prompt:
         agent.run_cli(planner)
     evaluate.assert_not_called()
@@ -68,7 +83,7 @@ def test_feedback_reviews_full_plan_before_human(tmp_path, monkeypatch, capsys, 
     monkeypatch.setattr(agent, "query_facts", lambda: facts)
     monkeypatch.setattr(agent, "query_precepts", lambda: precepts)
     text = plan if isinstance(plan, str) else json.dumps(plan)
-    planner = SimpleNamespace(invoke=lambda _: {"messages": [AIMessage(content=text)]})
+    planner = SimpleNamespace(stream=lambda _, *, stream_mode: [{"messages": [AIMessage(content=text)]}])
 
     def human(prompt):
         if prompt.startswith("Review Gemini"):
@@ -108,7 +123,7 @@ def test_feedback_reviews_full_plan_before_human(tmp_path, monkeypatch, capsys, 
 def test_api_failure_allows_human_feedback_and_extractor(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(agent, "DEFAULT_KNOWLEDGE", tmp_path / "knowledge")
     monkeypatch.setattr("sys.argv", ["gpsr-agent", "hello", "--feedback"])
-    planner = SimpleNamespace(invoke=lambda _: {"messages": [AIMessage(content='{"command":"hello","steps":[]}')]})
+    planner = SimpleNamespace(stream=lambda _, *, stream_mode: [{"messages": [AIMessage(content='{"command":"hello","steps":[]}')]}])
 
     def human(prompt):
         if prompt.startswith("Accept plan?"):

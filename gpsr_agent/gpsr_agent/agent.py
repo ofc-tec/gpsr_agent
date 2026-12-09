@@ -71,6 +71,7 @@ def build_agent(model=None):
 def save_evaluation(command, plan, validation, model):
     critique = None
     critic_error = None
+    print("Critic is reviewing the plan…", file=sys.stderr, flush=True)
     try:
         critique = evaluate_plan(command, plan, validation, query_facts(),
                                  query_precepts(), json.loads(get_capabilities.invoke({})))
@@ -135,26 +136,31 @@ def save_evaluation(command, plan, validation, model):
 def run_cli(agent, model_identifier=None):
     feedback = "--feedback" in sys.argv[1:]
     command = " ".join(arg for arg in sys.argv[1:] if arg != "--feedback").strip() or input("GPSR> ").strip()
-    result = agent.invoke({"messages": [{"role": "user", "content": command}]})
-    for msg in result["messages"]:
-        if getattr(msg, "tool_calls", None):
-            for call in msg.tool_calls:
-                print(f"Tool: {call['name']}", file=sys.stderr)
-        elif getattr(msg, "type", None) == "tool":
-            if getattr(msg, "status", None) == "error":
-                print(f"Tool error: {msg.text}", file=sys.stderr)
-            elif msg.name == "check_plan":
-                try:
-                    checked = json.loads(msg.text)
-                    status = "passed" if checked["valid"] else "failed"
-                    print(f"Validation: {status}", file=sys.stderr)
-                    for error in checked.get("errors", []):
-                        print(f"  - {error}", file=sys.stderr)
-                except (ValueError, KeyError, TypeError):
-                    print("Validation error: unreadable tool result", file=sys.stderr)
+    print("Planner is generating a plan…", file=sys.stderr, flush=True)
+    request = {"messages": [{"role": "user", "content": command}]}
+    messages = []
+    for result in agent.stream(request, stream_mode="values"):
+        new_messages = result["messages"][len(messages):]
+        messages = result["messages"]
+        for msg in new_messages:
+            if getattr(msg, "tool_calls", None):
+                for call in msg.tool_calls:
+                    print(f"Tool: {call['name']}", file=sys.stderr, flush=True)
+            elif getattr(msg, "type", None) == "tool":
+                if getattr(msg, "status", None) == "error":
+                    print(f"Tool error: {msg.text}", file=sys.stderr, flush=True)
+                elif msg.name == "check_plan":
+                    try:
+                        checked = json.loads(msg.text)
+                        status = "passed" if checked["valid"] else "failed"
+                        print(f"Validation: {status}", file=sys.stderr, flush=True)
+                        for error in checked.get("errors", []):
+                            print(f"  - {error}", file=sys.stderr, flush=True)
+                    except (ValueError, KeyError, TypeError):
+                        print("Validation error: unreadable tool result", file=sys.stderr, flush=True)
 
     # Keep the model/tool protocol as JSON; format only the terminal display.
-    text = result["messages"][-1].text.strip()
+    text = messages[-1].text.strip()
     if text.startswith("```") and text.endswith("```"):
         text = "\n".join(text.splitlines()[1:-1])
     try:
