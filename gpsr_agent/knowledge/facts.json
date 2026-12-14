@@ -7,6 +7,11 @@
     {"subject": "strawberry_jello", "relation": "usually_found_at", "object": "bedside_table", "kind": "default", "source": "seed"},
     {"subject": "sponge", "relation": "usually_found_at", "object": "kitchen_table", "kind": "default", "source": "seed"},
     {"subject": "kitchen_table", "relation": "inside", "object": "kitchen", "kind": "structural", "source": "seed"},
+    {"subject": "living_room", "relation": "navigation_destination", "object": true, "kind": "structural", "source": "takeshi_simulation"},
+    {"subject": "origin", "relation": "navigation_destination", "object": true, "kind": "structural", "source": "takeshi_simulation"},
+    {"subject": "gpsr_instruction_point", "relation": "navigation_destination", "object": true, "kind": "structural", "source": "takeshi_simulation"},
+    {"subject": "table", "relation": "inside", "object": "living_room", "kind": "structural", "source": "takeshi_simulation"},
+    {"subject": "table", "relation": "counting_observation_area", "object": "living_room", "kind": "structural", "source": "takeshi_simulation"},
     {
   "relation": "instruction_point",
   "subject": "robot",

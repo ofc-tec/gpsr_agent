@@ -6,12 +6,12 @@ ARG_KEYS = {
     "detect_person": {"person", "location", "gesture", "clothing_color", "attributes"},
     "grasp": {"object"}, "release": {"object", "target", "location"},
     "follow_person": {"person", "destination"}, "say": {"text"}, "listen": {"prompt"},
-    "count_objects": {"category", "location"},
+    "count_objects": {"category", "location"}, "report_results": set(),
 }
 REQUIRED = {
     "navigate_to": {"location"}, "detect_object": {"object"}, "detect_person": set(),
     "grasp": {"object"}, "release": {"object"}, "follow_person": {"person"},
-    "say": {"text"}, "listen": set(),"count_objects": {"category", "location"},
+    "say": {"text"}, "listen": set(), "count_objects": {"category", "location"}, "report_results": set(),
 }
 
 def entity_key(value: str) -> str:
@@ -27,7 +27,9 @@ def known_entities() -> dict[str, set[str]]:
         subject, relation, value = fact["subject"], fact["relation"], fact["object"]
         if relation in types and value is True:
             entities[types[relation]].add(entity_key(subject))
-        elif relation == "inside" and isinstance(value, str):
+        elif relation == "navigation_destination" and value is True:
+            entities["location"].add(entity_key(subject))
+        elif relation in {"inside", "counting_observation_area"} and isinstance(value, str):
             entities["location"].update((entity_key(subject), entity_key(value)))
         elif relation == "usually_found_at" and isinstance(value, str):
             entities["object"].add(entity_key(subject))
@@ -36,7 +38,7 @@ def known_entities() -> dict[str, set[str]]:
             entities["location"].add(entity_key(value))
     return entities
 
-def validate_plan(data: dict) -> dict:
+def validate_plan(data: dict, *, action_keys=None) -> dict:
     try:
         plan = Plan.model_validate(data)
     except Exception as exc:
@@ -44,8 +46,13 @@ def validate_plan(data: dict) -> dict:
     errors = []
     entities = known_entities()
     for i, step in enumerate(plan.steps):
-        missing = REQUIRED[step.action] - step.args.keys()
-        extra = step.args.keys() - ARG_KEYS[step.action]
+        vocabulary = ARG_KEYS if action_keys is None else action_keys
+        if step.action not in vocabulary:
+            errors.append(f"step {i}: unsupported action {step.action!r}")
+            continue
+        required = REQUIRED[step.action] if action_keys is None else set()
+        missing = required - step.args.keys()
+        extra = step.args.keys() - set(vocabulary[step.action])
         if missing:
             errors.append(f"step {i}: missing arguments {sorted(missing)}")
         if extra:
@@ -54,6 +61,8 @@ def validate_plan(data: dict) -> dict:
             if key in {"object", "person"}:
                 allowed = entities[key]
             elif key in {"location", "destination", "target"}:
+                if action_keys is not None:
+                    continue  # The registered skill owns deployment-specific location validation.
                 allowed = entities["location"] | entities["person"]
             else:
                 continue

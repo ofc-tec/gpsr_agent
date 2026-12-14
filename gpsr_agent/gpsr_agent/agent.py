@@ -60,13 +60,21 @@ plan object, not placeholder text. If check_plan returns valid=false, correct
 the reported errors and check again. Finalize only the checked plan.
 """
 
-def build_agent(model=None):
+def init_planner_model():
     load_dotenv()
+    model_name = os.getenv("GPSR_MODEL", "openai:gpt-5-mini")
+    options = {} if model_name.startswith("openai:gpt-6") else {"temperature": 0}
+    return init_chat_model(model_name, **options)
+
+
+def build_agent(model=None, *, system_prompt=SYSTEM, tools=None):
     if model is None:
-        #model_name = os.getenv("GPSR_MODEL", "google_genai:gemini-3.8-flash")
-        model_name = os.getenv("GPSR_MODEL", "openai:gpt-5-mini")
-        model = init_chat_model(model_name, temperature=0)
-    return create_agent(model=model, tools=[get_facts, get_precepts, get_capabilities, check_plan], system_prompt=SYSTEM)
+        model = init_planner_model()
+    else:
+        load_dotenv()
+    if tools is None:
+        tools = [get_facts, get_precepts, get_capabilities, check_plan]
+    return create_agent(model=model, tools=tools, system_prompt=system_prompt)
 
 def save_evaluation(command, plan, validation, model):
     critique = None
@@ -133,6 +141,15 @@ def save_evaluation(command, plan, validation, model):
         stream.write(json.dumps(evaluation, ensure_ascii=False) + "\n")
     print(f"Saved evaluation: {evaluation['id']}")
 
+def parse_plan(text, *, action_keys=None):
+    """Decode and validate a planner response for CLI and service callers."""
+    text = text.strip()
+    if text.startswith("```") and text.endswith("```"):
+        text = "\n".join(text.splitlines()[1:-1])
+    generated = json.loads(text)
+    return generated, validate_plan(generated, action_keys=action_keys)
+
+
 def run_cli(agent, model_identifier=None):
     feedback = "--feedback" in sys.argv[1:]
     command = " ".join(arg for arg in sys.argv[1:] if arg != "--feedback").strip() or input("GPSR> ").strip()
@@ -161,11 +178,8 @@ def run_cli(agent, model_identifier=None):
 
     # Keep the model/tool protocol as JSON; format only the terminal display.
     text = messages[-1].text.strip()
-    if text.startswith("```") and text.endswith("```"):
-        text = "\n".join(text.splitlines()[1:-1])
     try:
-        generated = json.loads(text)
-        checked = validate_plan(generated)
+        generated, checked = parse_plan(text)
     except ValueError as exc:
         print(f"Plan error: expected a JSON plan ({exc})", file=sys.stderr)
         if feedback:

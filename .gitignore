@@ -1,5 +1,6 @@
 .env
 .venv/
+.ros-python-deps/
 __pycache__/
 .pytest_cache/
 *.pyc
