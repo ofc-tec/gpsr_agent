@@ -141,13 +141,13 @@ def save_evaluation(command, plan, validation, model):
         stream.write(json.dumps(evaluation, ensure_ascii=False) + "\n")
     print(f"Saved evaluation: {evaluation['id']}")
 
-def parse_plan(text, *, action_keys=None):
+def parse_plan(text, *, action_keys=None, object_labels=()):
     """Decode and validate a planner response for CLI and service callers."""
     text = text.strip()
     if text.startswith("```") and text.endswith("```"):
         text = "\n".join(text.splitlines()[1:-1])
     generated = json.loads(text)
-    return generated, validate_plan(generated, action_keys=action_keys)
+    return generated, validate_plan(generated, action_keys=action_keys, object_labels=object_labels)
 
 
 def run_cli(agent, model_identifier=None):

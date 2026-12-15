@@ -17,7 +17,10 @@ def takeshi_test_prompt(known_locations, observation_areas, counting_catalog):
         for name, area in observation_areas.items()
         if area.get("capabilities", {}).get("detect") is True
     }
+    from takeshi_tree.counting_catalog import countable_object_labels
+
     categories = ", ".join(sorted(counting_catalog)) or "(none)"
+    objects = ", ".join(sorted(countable_object_labels(counting_catalog))) or "(none)"
     return SYSTEM + f"""
 For this Takeshi test, use only the following exact location IDs:
 - navigate_to: {destinations}
@@ -28,11 +31,15 @@ Navigation goes to the observation area's room before the observation.
 When asked to find or count something, return to gpsr_instruction_point and use
 report_results with empty args after the observation. The report uses the result
 from execution. Leave report_results out of navigation-only plans.
-For counting, use only these available category IDs: {categories}.
-If the operator asks for objects generally, use "any" when available. It counts
-detectable objects listed in the competition taxonomy. If a specifically requested
-category is unavailable, explain that limitation in assumptions and return empty
-steps. Do not substitute a different category.
+For a fetch request, navigate to the source, grasp the requested object, navigate
+to the instruction point when the recipient is the operator, then use give with
+empty args. The current give skill moves the arm to neutral with the object held.
+Do not claim the object was released or handed over.
+For count_objects, provide location and exactly one selector. Use category for
+a group of objects ({categories}), including "any" for objects in general.
+Use object for one named kind of object ({objects}). Use its canonical singular
+label so the count excludes other members of its category.
+If the requested selector is unavailable, return empty steps and explain why.
 Competition facts do not authorize extra test locations. If the spoken location
 does not clearly identify a configured location, return empty steps and explain what needs clarification.
 Keep the original transcript in command.
@@ -44,7 +51,12 @@ def validate_takeshi_response(text, node):
     from takeshi_tree.plan_to_bt import prepare_gpsr_plan
     from takeshi_tree.skill_registry import skill_arguments
 
-    _, validation = parse_plan(text, action_keys=skill_arguments())
+    from takeshi_tree.counting_catalog import countable_object_labels
+
+    _, validation = parse_plan(
+        text, action_keys=skill_arguments(),
+        object_labels=countable_object_labels(getattr(node, "counting_catalog", {})),
+    )
     if not validation["valid"]:
         raise ValueError("; ".join(validation["errors"]))
     plan = validation["plan"]

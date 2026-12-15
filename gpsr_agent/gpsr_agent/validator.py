@@ -38,13 +38,14 @@ def known_entities() -> dict[str, set[str]]:
             entities["location"].add(entity_key(value))
     return entities
 
-def validate_plan(data: dict, *, action_keys=None) -> dict:
+def validate_plan(data: dict, *, action_keys=None, object_labels=()) -> dict:
     try:
         plan = Plan.model_validate(data)
     except Exception as exc:
         return {"valid": False, "errors": [str(exc)]}
     errors = []
     entities = known_entities()
+    entities["object"].update(entity_key(label) for label in object_labels)
     for i, step in enumerate(plan.steps):
         vocabulary = ARG_KEYS if action_keys is None else action_keys
         if step.action not in vocabulary:
