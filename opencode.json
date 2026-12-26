@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "gpsr_ros": {
+      "type": "local",
+      "command": [
+        "uv",
+        "run",
+        "--script",
+        "/home/oscar/gpsr_agent/mcp_ros_planner.py"
+      ],
+      "enabled": true,
+      "timeout": 130000
+    }
+  },
+  "default_agent": "gpsr"
+}
