@@ -1,0 +1,3208 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.10">
+  <world name="robotino_rc2025_xarm">
+    <plugin name="gz::sim::systems::Physics" filename="gz-sim-physics-system" />
+    <plugin name="gz::sim::systems::UserCommands" filename="gz-sim-user-commands-system" />
+    <plugin name="gz::sim::systems::SceneBroadcaster" filename="gz-sim-scene-broadcaster-system" />
+    <plugin name="gz::sim::systems::Sensors" filename="gz-sim-sensors-system">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <gravity>0 0 -9.8000000000000007</gravity>
+    <magnetic_field>6.0000000000000002e-06 2.3e-05 -4.1999999999999998e-05</magnetic_field>
+    <atmosphere type="adiabatic" />
+    <physics name="rc_fast" type="ignored">
+      <max_step_size>0.005</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <scene>
+      <ambient>0.400000006 0.400000006 0.400000006 1</ambient>
+      <background>0.699999988 0.699999988 0.699999988 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <wind />
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <latitude_deg>0</latitude_deg>
+      <longitude_deg>0</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+    <gui fullscreen="false">
+      <camera name="user_camera">
+        <pose>2.91466 -12.195399999999999 9.9115800000000007 1.3100831677660579e-16 0.55964300000000033 1.7801899999999999</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>100</mu>
+                <mu2>50</mu2>
+              </ode>
+              <torsional>
+                <ode />
+              </torsional>
+            </friction>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name="visual">
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>false</self_collide>
+        <enable_wind>false</enable_wind>
+        <kinematic>false</kinematic>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <pose>0 0 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <model name="rc2025_0">
+      <pose>4.8926510810852042 2.3847899436950648 0 0 0 0</pose>
+      <link name="Wall_44">
+        <collision name="Wall_44_Collision">
+          <geometry>
+            <box>
+              <size>7.75 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.5 0 0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="Wall_44_Visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.75 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>0.23197999999999999 4.9989499999999998 0 0 0 3.1415899999999999</pose>
+        <self_collide>false</self_collide>
+        <enable_wind>false</enable_wind>
+        <kinematic>false</kinematic>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="Wall_47">
+        <collision name="Wall_47_Collision">
+          <geometry>
+            <box>
+              <size>4 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.5 0 0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="Wall_47_Visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>4 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>-1.8309299999999995 4.9895600000000027 0 0 0 3.1415899999999999</pose>
+        <self_collide>false</self_collide>
+        <enable_wind>false</enable_wind>
+        <kinematic>false</kinematic>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="Wall_48">
+        <collision name="Wall_48_Collision">
+          <geometry>
+            <box>
+              <size>7.9379099999999996 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.5 0 0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="Wall_48_Visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.9379099999999996 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>0.13802499999999984 4.9942600000000024 0 0 0 0.001206</pose>
+        <self_collide>false</self_collide>
+        <enable_wind>false</enable_wind>
+        <kinematic>false</kinematic>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="Wall_50">
+        <collision name="Wall_50_Collision">
+          <geometry>
+            <box>
+              <size>5.25 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.5 0 0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="Wall_50_Visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>5.25 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>0.09407100000000046 2.4395600000000028 0 0 0 -1.5708000000000013</pose>
+        <self_collide>false</self_collide>
+        <enable_wind>false</enable_wind>
+        <kinematic>false</kinematic>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="Wall_52">
+        <collision name="Wall_52_Collision">
+          <geometry>
+            <box>
+              <size>0.75 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.5 0 0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="Wall_52_Visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.75 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>-0.95494900000000005 0.24633200000000244 0 0 0 -1.5708000000000013</pose>
+        <self_collide>false</self_collide>
+        <enable_wind>false</enable_wind>
+        <kinematic>false</kinematic>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="Wall_53">
+        <collision name="Wall_53_Collision">
+          <geometry>
+            <box>
+              <size>3 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.5 0 0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="Wall_53_Visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>-2.37995 -0.053667999999997384 0 0 0 3.1415899999999999</pose>
+        <self_collide>false</self_collide>
+        <enable_wind>false</enable_wind>
+        <kinematic>false</kinematic>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="Wall_54">
+        <collision name="Wall_54_Collision">
+          <geometry>
+            <box>
+              <size>3 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.5 0 0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="Wall_54_Visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>-2.37995 -0.053667999999997384 0 0 0 0</pose>
+        <self_collide>false</self_collide>
+        <enable_wind>false</enable_wind>
+        <kinematic>false</kinematic>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="Wall_55">
+        <collision name="Wall_55_Collision">
+          <geometry>
+            <box>
+              <size>0.75 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.5 0 0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="Wall_55_Visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.75 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>-0.95494900000000005 0.24633200000000244 0 0 0 1.5708000000000013</pose>
+        <self_collide>false</self_collide>
+        <enable_wind>false</enable_wind>
+        <kinematic>false</kinematic>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="Wall_57">
+        <collision name="Wall_57_Collision">
+          <geometry>
+            <box>
+              <size>3.75 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.5 0 0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="Wall_57_Visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.75 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>-3.9049499999999995 1.8463300000000027 0 0 0 -1.5708000000000013</pose>
+        <self_collide>false</self_collide>
+        <enable_wind>false</enable_wind>
+        <kinematic>false</kinematic>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="Wall_59">
+        <collision name="Wall_59_Collision">
+          <geometry>
+            <box>
+              <size>3.75 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.5 0 0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="Wall_59_Visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3.75 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>-3.9049499999999995 -1.7536699999999974 0 0 0 -1.5708000000000013</pose>
+        <self_collide>false</self_collide>
+        <enable_wind>false</enable_wind>
+        <kinematic>false</kinematic>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="Wall_61">
+        <collision name="Wall_61_Collision">
+          <geometry>
+            <box>
+              <size>8 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.5 0 0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="Wall_61_Visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>-0.10707000000000022 -4.9990399999999973 0 0 0 0</pose>
+        <self_collide>false</self_collide>
+        <enable_wind>false</enable_wind>
+        <kinematic>false</kinematic>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="Wall_63">
+        <collision name="Wall_63_Collision">
+          <geometry>
+            <box>
+              <size>10 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.5 0 0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="Wall_63_Visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>10 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>4.0319800000000017 0.073953000000003044 0 0 0 -1.5708000000000013</pose>
+        <self_collide>false</self_collide>
+        <enable_wind>false</enable_wind>
+        <kinematic>false</kinematic>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <link name="Wall_65">
+        <collision name="Wall_65_Collision">
+          <geometry>
+            <box>
+              <size>3 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <pose>0 0 0.5 0 0 0</pose>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="Wall_65_Visual">
+          <pose>0 0 0.5 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>3 0.14999999999999999 1.0</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+            <ambient>1 1 1 1</ambient>
+          </material>
+          <meta>
+            <layer>0</layer>
+          </meta>
+        </visual>
+        <pose>2.4203700000000001 0.05499400000000243 0 0 0 0</pose>
+        <self_collide>false</self_collide>
+        <enable_wind>false</enable_wind>
+        <kinematic>false</kinematic>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+      </link>
+      <static>true</static>
+      <self_collide>false</self_collide>
+    </model>
+    <model name="rc2025_shelf">
+      <static>true</static>
+      <link name="link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/robotino_ros2_ws/install/rto_description/share/rto_description/models/rc2025_shelf/meshes/RC2025_shelf_doors.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/robotino_ros2_ws/install/rto_description/share/rto_description/models/rc2025_shelf/meshes/RC2025_shelf_doors.dae</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <self_collide>false</self_collide>
+        <enable_wind>false</enable_wind>
+        <kinematic>false</kinematic>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <collision name="shelf_contact_collision">
+          <pose>0 0 1.200 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.85 .46 .01</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <pose>1.4456913471221924 -0.60083431005477905 -0.016239013522863388 -0.011504600518663003 -0.041173902103842502 1.643339979146516</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <include>
+      <uri>file:///home/oscar/gz_models/ycb_013_apple</uri>
+      <name>bench_ycb_apple_01</name>
+      <pose>1.73 4.99 .805 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/oscar/gz_models/ycb_011_banana</uri>
+      <name>bench_ycb_banana_01</name>
+      <pose>1.69 4.64 .805 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/oscar/gz_models/ycb_025_mug</uri>
+      <name>bench_ycb_mug_01</name>
+      <pose>1.71 5.30 .805 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/oscar/gz_models/ycb_024_bowl</uri>
+      <name>bench_ycb_bowl_01</name>
+      <pose>1.72 5.62 .805 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/oscar/gz_models/ycb_006_mustard_bottle</uri>
+      <name>bench_ycb_mustard_01</name>
+      <pose>1.366000001 2.991000000 0.882000000 0.000000000 0.000000000 3.141592650</pose>
+    </include>
+    <include>
+      <uri>file:///home/oscar/gz_models/ycb_003_cracker_box</uri>
+      <name>bench_ycb_cracker_01</name>
+      <pose>2.7910728454743623 1.7629251480827941 0.4569943761198953 0.00012424815956391349 0.011327855284874649 -1.9834901106742611</pose>
+    </include>
+    <include>
+      <uri>file:///home/oscar/gz_models/ycb_002_master_chef_can</uri>
+      <name>bench_ycb_master_chef_can_02</name>
+      <pose>2.561072845474362 1.582925148082794 0.4669943761198953 0 0 -1.5707963267948966</pose>
+    </include>
+    <include>
+      <uri>file:///home/oscar/gz_models/ycb_005_tomato_soup_can</uri>
+      <name>bench_ycb_tomato_soup_can_02</name>
+      <pose>3.021072845474362 1.582925148082794 0.4669943761198953 0 0 -1.1780972450961724</pose>
+    </include>
+    <include>
+      <uri>file:///home/oscar/gz_models/ycb_006_mustard_bottle</uri>
+      <name>bench_ycb_mustard_02</name>
+      <pose>2.561072845474362 1.9429251480827942 0.4669943761198953 0 0 1.1780972450961724</pose>
+    </include>
+    <include>
+      <uri>file:///home/oscar/gz_models/ycb_007_tuna_fish_can</uri>
+      <name>bench_ycb_tuna_fish_can_02</name>
+      <pose>3.021072845474362 1.9429251480827942 0.4669943761198953 0 0 1.9634954084936207</pose>
+    </include>
+    <include>
+      <uri>file:///home/oscar/gz_models/ycb_010_potted_meat_can</uri>
+      <name>bench_ycb_potted_meat_can_02</name>
+      <pose>2.7910728454743623 2.122925148082794 0.4669943761198953 0 0 0</pose>
+    </include>
+    <include>
+      <uri>file:///home/oscar/.gz/fuel/fuel.gazebosim.org/openrobotics/models/office desk/1</uri>
+      <name>office_desk_1</name>
+      <pose>6.5 -0.040875799953937531 0 0 0 3.139970485910009</pose>
+    </include>
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1</intensity>
+      <direction>-0.5 0.10000000000000001 -0.90000000000000002</direction>
+      <diffuse>0.800000012 0.800000012 0.800000012 1</diffuse>
+      <specular>0.200000003 0.200000003 0.200000003 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <linear>0.0099999997764825821</linear>
+        <constant>0.89999997615814209</constant>
+        <quadratic>0.0010000000474974513</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <model name="test_grasp_cube">
+      <static>false</static>
+      <pose>2.716020107269287 1.6484655618667603 0.4840289962291717 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>0.0000208333</ixx>
+            <iyy>0.0000208333</iyy>
+            <izz>0.0000208333</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.05</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.05 0.05 1</ambient>
+            <diffuse>0.8 0.05 0.05 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <include>
+      <uri>file:///home/oscar/gz_models/person_standing</uri>
+      <name>person_standing</name>
+      <static>true</static>
+      <pose>3.05 3.65 0 0 0 3.14159</pose>
+    </include>
+    <model name="refrigerator">
+      <static>true</static>
+      <pose>3.471 2.795 0 0 0 1.57079633</pose>
+      <link name="base_link">
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/.gz/fuel/fuel.gazebosim.org/openrobotics/models/refrigerator/1/meshes/fridge.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <diffuse>1.0 1.0 1.0</diffuse>
+            <specular>1.0 1.0 1.0</specular>
+            <pbr>
+              <metal>
+                <albedo_map>file:///home/oscar/.gz/fuel/fuel.gazebosim.org/openrobotics/models/refrigerator/1/materials/textures/Fridge_Albedo.jpg</albedo_map>
+                <normal_map>file:///home/oscar/.gz/fuel/fuel.gazebosim.org/openrobotics/models/refrigerator/1/materials/textures/Fridge_Normal.png</normal_map>
+                <roughness_map>file:///home/oscar/.gz/fuel/fuel.gazebosim.org/openrobotics/models/refrigerator/1/materials/textures/Fridge_Roughness.jpg</roughness_map>
+                <metalness_map>file:///home/oscar/.gz/fuel/fuel.gazebosim.org/openrobotics/models/refrigerator/1/materials/textures/Fridge_Metalness.jpg</metalness_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="Box001">
+          <pose>0.0 0.0 0.867923 0.0 0.0 0.0</pose>
+          <geometry>
+            <box>
+              <size>0.734673 0.7239 1.73585</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="sink">
+      <link name="link">
+        <pose>0 0 0 0 0 0</pose>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/gpsr_agent/gpsr_agent/gazebo_rc2025/models/KitchenSink/meshes/kitchenSink.obj</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/gpsr_agent/gpsr_agent/gazebo_rc2025/models/KitchenSink/meshes/kitchenSink.obj</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <collision name="sink_rim_contact_collision">
+          <pose>.353 0 .736 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.078 .75 .01</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <static>true</static>
+      <pose>2.6700001 2.7581999 0.0 0.0 0.0 1.5725839</pose>
+    </model>
+    <model name="dishwasher">
+      <link name="body">
+        <collision name="base_collision">
+          <pose>0.0 0 .415 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5343749999999999 .68 .83</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="base_visual">
+          <pose>0.0 0 .415 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5343749999999999 .68 .83</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.19 .19 .18 1</ambient>
+            <diffuse>.19 .19 .18 1</diffuse>
+          </material>
+        </visual>
+        <collision name="counter_collision">
+          <pose>0.0 0 .8525 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.57 .75 .045</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="counter_visual">
+          <pose>0.0 0 .8525 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.57 .75 .045</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.82 .80 .73 1</ambient>
+            <diffuse>.82 .80 .73 1</diffuse>
+          </material>
+        </visual>
+        <collision name="front_collision">
+          <pose>0.0 -.35 .39 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5215499999999998 .025 .66</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="front_visual">
+          <pose>0.0 -.35 .39 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5215499999999998 .025 .66</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.57 .62 .66 1</ambient>
+            <diffuse>.57 .62 .66 1</diffuse>
+          </material>
+        </visual>
+        <collision name="controls_collision">
+          <pose>0.0 -.35 .78 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5215499999999998 .025 .09</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="controls_visual">
+          <pose>0.0 -.35 .78 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5215499999999998 .025 .09</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.08 .09 .11 1</ambient>
+            <diffuse>.08 .09 .11 1</diffuse>
+          </material>
+        </visual>
+        <collision name="handle_collision">
+          <pose>0.0 -.38 .68 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.39899999999999997 .04 .028</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="handle_visual">
+          <pose>0.0 -.38 .68 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.39899999999999997 .04 .028</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.8 .8 .8 1</ambient>
+            <diffuse>.8 .8 .8 1</diffuse>
+          </material>
+        </visual>
+        <visual name="indicator_visual">
+          <pose>0.18525 -.365 .78 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.03918749999999999 .006 .018</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.1 .75 .6 1</ambient>
+            <diffuse>.1 .75 .6 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <static>true</static>
+      <pose>1.976 2.811 0 0 0 3.14159265</pose>
+    </model>
+    <model name="cabinet">
+      <link name="body">
+        <collision name="base_collision">
+          <pose>0.0 0 .415 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5343749999999999 .68 .83</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="base_visual">
+          <pose>0.0 0 .415 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.5343749999999999 .68 .83</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.19 .19 .18 1</ambient>
+            <diffuse>.19 .19 .18 1</diffuse>
+          </material>
+        </visual>
+        <collision name="counter_collision">
+          <pose>0.0 0 .8525 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.57 .75 .045</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="counter_visual">
+          <pose>0.0 0 .8525 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.57 .75 .045</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.82 .80 .73 1</ambient>
+            <diffuse>.82 .80 .73 1</diffuse>
+          </material>
+        </visual>
+        <collision name="door0_collision">
+          <pose>-0.13181249999999997 -.35 .44 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.25792499999999996 .025 .76</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="door0_visual">
+          <pose>-0.13181249999999997 -.35 .44 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.25792499999999996 .025 .76</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.44 .24 .12 1</ambient>
+            <diffuse>.44 .24 .12 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pull0_collision">
+          <pose>-0.030637499999999995 -.38 .65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0135375 .035 .15</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pull0_visual">
+          <pose>-0.030637499999999995 -.38 .65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0135375 .035 .15</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.7 .7 .7 1</ambient>
+            <diffuse>.7 .7 .7 1</diffuse>
+          </material>
+        </visual>
+        <collision name="door1_collision">
+          <pose>0.13181249999999997 -.35 .44 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.25792499999999996 .025 .76</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="door1_visual">
+          <pose>0.13181249999999997 -.35 .44 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.25792499999999996 .025 .76</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.44 .24 .12 1</ambient>
+            <diffuse>.44 .24 .12 1</diffuse>
+          </material>
+        </visual>
+        <collision name="pull1_collision">
+          <pose>0.030637499999999995 -.38 .65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0135375 .035 .15</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pull1_visual">
+          <pose>0.030637499999999995 -.38 .65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0135375 .035 .15</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.7 .7 .7 1</ambient>
+            <diffuse>.7 .7 .7 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <static>true</static>
+      <pose>1.386 2.811 0 0 0 3.14159265</pose>
+    </model>
+    <model name="kitchen_table">
+      <link name="link">
+        <inertial>
+          <mass>12.3</mass>
+        </inertial>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_KitchenTable_01/meshes/aws_KitchenTable_01_visual.DAE</uri>
+            </mesh>
+          </geometry>
+          <meta>
+            <layer> 1 </layer>
+          </meta>
+        </visual>
+        <collision name="top_collision">
+          <pose>0 0 .776357 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.70 1.80 .05</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="leg00_collision">
+          <pose>-0.29 -0.84 .3756785 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.07 .07 .751357</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="leg01_collision">
+          <pose>-0.29 0.84 .3756785 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.07 .07 .751357</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="leg10_collision">
+          <pose>0.29 -0.84 .3756785 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.07 .07 .751357</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="leg11_collision">
+          <pose>0.29 0.84 .3756785 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.07 .07 .751357</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <static>true</static>
+      <pose>1.60 5.06 0 0 0 0</pose>
+    </model>
+    <model name="training_table">
+      <static>true</static>
+      <link name="link">
+        <collision name="surface">
+          <pose>0 0 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.5 0.8 0.03</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="visual1_visual">
+          <pose>0 0 1.0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.4 0.8 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Wood</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="front_left_leg">
+          <pose>0.68 0.38 0.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>1.0</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="front_left_leg_visual">
+          <pose>0.68 0.38 0.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>1.0</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="front_right_leg">
+          <pose>0.68 -0.38 0.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>1.0</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="front_right_leg_visual">
+          <pose>0.68 -0.38 0.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>1.0</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="back_right_leg">
+          <pose>-0.68 -0.38 0.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>1.0</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="back_right_leg_visual">
+          <pose>-0.68 -0.38 0.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>1.0</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="back_left_leg">
+          <pose>-0.68 0.38 0.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>1.0</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="back_left_leg_visual">
+          <pose>-0.68 0.38 0.5 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.02</radius>
+              <length>1.0</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+      <pose>2.7160201072692871 1.8484655618667603 -0.5609710037708282 0 0 0</pose>
+    </model>
+    <model name="bed">
+      <link name="link">
+        <inertial>
+          <mass>22.6</mass>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_Bed_01/meshes/aws_Bed_01_collision.DAE</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_Bed_01/meshes/aws_Bed_01_visual.DAE</uri>
+            </mesh>
+          </geometry>
+          <meta>
+            <layer> 1 </layer>
+          </meta>
+        </visual>
+        <collision name="mattress_contact_collision">
+          <pose>0 -.225 .645 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.69 1.05 .01</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <static>true</static>
+      <pose>7.66 6.04 0 0 0 0</pose>
+    </model>
+    <model name="bedside_table">
+      <link name="link">
+        <inertial>
+          <mass>13.6</mass>
+          <inertia>
+            <ixx>0.6165</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1.29664</iyy>
+            <iyz>0</iyz>
+            <izz>0.7706</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_NightStand_01/meshes/aws_NightStand_01_collision.DAE</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_NightStand_01/meshes/aws_NightStand_01_visual.DAE</uri>
+            </mesh>
+          </geometry>
+          <meta>
+            <layer> 1 </layer>
+          </meta>
+        </visual>
+      </link>
+      <static>true</static>
+      <pose>6.04 6.91 .006 0 0 0</pose>
+    </model>
+    <model name="armchair">
+      <link name="link">
+        <inertial>
+          <mass>72.5</mass>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_SofaB_01/meshes/aws_SofaB_01_collision.DAE</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_SofaB_01/meshes/aws_SofaB_01_visual.DAE</uri>
+            </mesh>
+          </geometry>
+          <meta>
+            <layer> 1 </layer>
+          </meta>
+        </visual>
+      </link>
+      <static>true</static>
+      <pose>7.4860754 2.9758027 0.0 0.0 0.0 1.58237</pose>
+    </model>
+    <model name="side_table">
+      <link name="link">
+        <inertial>
+          <mass>13.6</mass>
+          <inertia>
+            <ixx>0.6165</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1.29664</iyy>
+            <iyz>0</iyz>
+            <izz>0.7706</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_NightStand_01/meshes/aws_NightStand_01_collision.DAE</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_NightStand_01/meshes/aws_NightStand_01_visual.DAE</uri>
+            </mesh>
+          </geometry>
+          <meta>
+            <layer> 1 </layer>
+          </meta>
+        </visual>
+      </link>
+      <static>true</static>
+      <pose>8.2918425 2.7354801 0.006 0.0 0.0 0.0</pose>
+    </model>
+    <model name="storage_rack">
+      <static>true</static>
+      <link name="link">
+        <inertial>
+          <mass>1.0</mass>
+        </inertial>
+        <collision name="back">
+          <pose>0 .14 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.01 2.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="back_v">
+          <pose>0 0.14 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.01 2.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="left_side">
+          <pose>0.4 0 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.28 2.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="left_side_v">
+          <pose>0.4 0 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.28 2.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="right_side">
+          <pose>-0.4 0 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.28 2.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="right_side_v">
+          <pose>-0.4 0 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.28 2.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="bottom">
+          <pose>0 0 0.03 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="bottom_v">
+          <pose>0 0 0.03 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="top">
+          <pose>0 0 2.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="top_v">
+          <pose>0 0 2.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="slit1">
+          <pose>0 0 0.49 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="slit1_v">
+          <pose>0 0 0.49 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="slit2">
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="slit2_v">
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="slit3">
+          <pose>0 0 1.04 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="slit3_v">
+          <pose>0 0 1.04 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+      <pose>8.575572 4.2370701 0.0 0.0 0.0 -1.5708</pose>
+    </model>
+    <include>
+      <name>bedroom_crackers</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_003_cracker_box</uri>
+      <pose>8.301842500 2.715480100 0.701000000 0.000000000 0.000000000 0.000000000</pose>
+    </include>
+    <include>
+      <name>bedroom_cube</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_077_rubiks_cube</uri>
+      <pose>6.03 6.88 .698 0 0 0</pose>
+    </include>
+    <model name="trashbin">
+      <link name="link">
+        <inertial>
+          <mass>0.1</mass>
+          <inertia>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+            <ixx>0.05288</ixx>
+            <iyy>0.05288</iyy>
+            <izz>0.09132</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_collision.DAE</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri>
+            </mesh>
+          </geometry>
+          <meta>
+            <layer> 1 </layer>
+          </meta>
+        </visual>
+      </link>
+      <static>true</static>
+      <pose>1.4 3.91 .002 0 0 0</pose>
+    </model>
+    <model name="kitchen_chair">
+      <link name="link">
+        <inertial>
+          <mass>7.5</mass>
+          <inertia>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+            <ixx>0.217</ixx>
+            <iyy>0.217</iyy>
+            <izz>0.067</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_ChairA_01/meshes/aws_ChairA_01_collision.DAE</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_ChairA_01/meshes/aws_ChairA_01_visual.DAE</uri>
+            </mesh>
+          </geometry>
+          <meta>
+            <layer> 1 </layer>
+          </meta>
+        </visual>
+      </link>
+      <static>true</static>
+      <pose>-0.2886145 3.4200051 0.0 0.0 0.0 3.14159</pose>
+    </model>
+    <model name="kitchen_chair_2">
+      <link name="link">
+        <inertial>
+          <mass>7.5</mass>
+          <inertia>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+            <ixx>0.217</ixx>
+            <iyy>0.217</iyy>
+            <izz>0.067</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_ChairA_01/meshes/aws_ChairA_01_collision.DAE</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_ChairA_01/meshes/aws_ChairA_01_visual.DAE</uri>
+            </mesh>
+          </geometry>
+          <meta>
+            <layer> 1 </layer>
+          </meta>
+        </visual>
+      </link>
+      <static>true</static>
+      <pose>2.52 4.9481502 0.0 0.0 0.0 0.041399</pose>
+    </model>
+    <model name="pantry">
+      <static>true</static>
+      <link name="link">
+        <inertial>
+          <mass>1.0</mass>
+        </inertial>
+        <collision name="back">
+          <pose>0 .14 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.01 2.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="back_v">
+          <pose>0 0.14 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.01 2.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="left_side">
+          <pose>0.4 0 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.28 2.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="left_side_v">
+          <pose>0.4 0 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.28 2.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="right_side">
+          <pose>-0.4 0 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.28 2.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="right_side_v">
+          <pose>-0.4 0 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.28 2.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="bottom">
+          <pose>0 0 0.03 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="bottom_v">
+          <pose>0 0 0.03 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="top">
+          <pose>0 0 2.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="top_v">
+          <pose>0 0 2.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="slit1">
+          <pose>0 0 0.49 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="slit1_v">
+          <pose>0 0 0.49 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="slit2">
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="slit2_v">
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="slit3">
+          <pose>0 0 1.04 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="slit3_v">
+          <pose>0 0 1.04 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+      <pose>4.6400018 5.4634147 0.0 0.0 0.0 -1.5708</pose>
+    </model>
+    <include>
+      <name>pantry_soup</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_005_tomato_soup_can</uri>
+      <pose>4.580001800 5.443414700 0.810000000 0.000000000 0.000000000 0.000000000</pose>
+    </include>
+    <include>
+      <name>dishwasher_sponge</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_026_sponge</uri>
+      <pose>2.006000001 2.971000000 0.879000000 0.000000000 0.000000000 3.141592650</pose>
+    </include>
+    <model name="office_chair">
+      <link name="link">
+        <inertial>
+          <mass>7.5</mass>
+          <inertia>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+            <ixx>0.217</ixx>
+            <iyy>0.217</iyy>
+            <izz>0.067</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_ChairA_01/meshes/aws_ChairA_01_collision.DAE</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_ChairA_01/meshes/aws_ChairA_01_visual.DAE</uri>
+            </mesh>
+          </geometry>
+          <meta>
+            <layer> 1 </layer>
+          </meta>
+        </visual>
+      </link>
+      <static>true</static>
+      <pose>3.65836 0.520014 0.0 0.0 0.0 1.5978526</pose>
+    </model>
+    <model name="waste_basket">
+      <link name="link">
+        <inertial>
+          <mass>0.1</mass>
+          <inertia>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+            <ixx>0.05288</ixx>
+            <iyy>0.05288</iyy>
+            <izz>0.09132</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_collision.DAE</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri>
+            </mesh>
+          </geometry>
+          <meta>
+            <layer> 1 </layer>
+          </meta>
+        </visual>
+      </link>
+      <static>true</static>
+      <pose>6.59 -1.58 .002 0 0 0</pose>
+    </model>
+    <model name="bookshelf">
+      <static>true</static>
+      <link name="link">
+        <inertial>
+          <mass>1.0</mass>
+        </inertial>
+        <collision name="back">
+          <pose>0 .14 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.01 2.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="back_v">
+          <pose>0 0.14 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.01 2.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="left_side">
+          <pose>0.4 0 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.28 2.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="left_side_v">
+          <pose>0.4 0 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.28 2.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="right_side">
+          <pose>-0.4 0 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.28 2.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="right_side_v">
+          <pose>-0.4 0 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.02 0.28 2.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="bottom">
+          <pose>0 0 0.03 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="bottom_v">
+          <pose>0 0 0.03 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="top">
+          <pose>0 0 2.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="top_v">
+          <pose>0 0 2.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="slit1">
+          <pose>0 0 0.49 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="slit1_v">
+          <pose>0 0 0.49 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="slit2">
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="slit2_v">
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+        <collision name="slit3">
+          <pose>0 0 1.04 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="slit3_v">
+          <pose>0 0 1.04 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.8 0.28 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/White</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+      <pose>7.9 2.06 0 0 0 0</pose>
+    </model>
+    <include>
+      <name>office_lemon</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_014_lemon</uri>
+      <pose>6.72 -.36 .772 0 0 0</pose>
+    </include>
+    <include>
+      <name>bookshelf_cube</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_077_rubiks_cube</uri>
+      <pose>7.91 2.00 .809 0 0 0</pose>
+    </include>
+    <model name="tv_stand">
+      <link name="link">
+        <inertial>
+          <mass>59.2</mass>
+          <inertia>
+            <ixx>30.4</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>2.56</iyy>
+            <iyz>0</iyz>
+            <izz>31.38</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_TVCabinet_01/meshes/aws_TVCabinet_01_collision.DAE</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_TVCabinet_01/meshes/aws_TVCabinet_01_visual.DAE</uri>
+            </mesh>
+          </geometry>
+          <meta>
+            <layer> 1 </layer>
+          </meta>
+        </visual>
+        <collision name="tv_top_contact_collision">
+          <pose>0 0 .507 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.54 2.74 .01</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+      <static>true</static>
+      <pose>3.559202 -2.0800035 -0.017 0.0 0.0 1.5708</pose>
+    </model>
+    <model name="television">
+      <link name="link">
+        <inertial>
+          <mass>1</mass>
+        </inertial>
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_TV_01/meshes/aws_TV_01_collision.DAE</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/oscar/tmp_ycb_download/catkin_extras/src/tmc_wrs_gazebo_world/models/aws_robomaker_residential_TV_01/meshes/aws_TV_01_visual.DAE</uri>
+            </mesh>
+          </geometry>
+          <meta>
+            <layer> 2 </layer>
+          </meta>
+        </visual>
+      </link>
+      <static>true</static>
+      <pose>3.1188998 -2.1200051 0.495 0.0 0.0 1.5708</pose>
+    </model>
+    <model name="sofa">
+      <link name="body">
+        <collision name="plinth_collision">
+          <pose>0 0 .16 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.66 .72 .28</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="plinth_visual">
+          <pose>0 0 .16 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.66 .72 .28</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.11 .15 .17 1</ambient>
+            <diffuse>.11 .15 .17 1</diffuse>
+          </material>
+        </visual>
+        <collision name="back_collision">
+          <pose>0 .31 .58 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.72 .16 .62</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="back_visual">
+          <pose>0 .31 .58 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.72 .16 .62</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.12 .26 .35 1</ambient>
+            <diffuse>.12 .26 .35 1</diffuse>
+          </material>
+        </visual>
+        <collision name="arm0_collision">
+          <pose>-0.81 0 .435 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.14 .72 .43</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="arm0_visual">
+          <pose>-0.81 0 .435 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.14 .72 .43</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.12 .26 .35 1</ambient>
+            <diffuse>.12 .26 .35 1</diffuse>
+          </material>
+        </visual>
+        <collision name="seat0_collision">
+          <pose>-0.37 -.065 .38 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.73 .59 .16</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="seat0_visual">
+          <pose>-0.37 -.065 .38 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.73 .59 .16</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.21 .39 .47 1</ambient>
+            <diffuse>.21 .39 .47 1</diffuse>
+          </material>
+        </visual>
+        <collision name="cushion0_collision">
+          <pose>-0.37 .185 .65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.73 .13 .37</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="cushion0_visual">
+          <pose>-0.37 .185 .65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.73 .13 .37</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.17 .33 .41 1</ambient>
+            <diffuse>.17 .33 .41 1</diffuse>
+          </material>
+        </visual>
+        <collision name="arm1_collision">
+          <pose>0.81 0 .435 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.14 .72 .43</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="arm1_visual">
+          <pose>0.81 0 .435 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.14 .72 .43</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.12 .26 .35 1</ambient>
+            <diffuse>.12 .26 .35 1</diffuse>
+          </material>
+        </visual>
+        <collision name="seat1_collision">
+          <pose>0.37 -.065 .38 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.73 .59 .16</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="seat1_visual">
+          <pose>0.37 -.065 .38 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.73 .59 .16</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.21 .39 .47 1</ambient>
+            <diffuse>.21 .39 .47 1</diffuse>
+          </material>
+        </visual>
+        <collision name="cushion1_collision">
+          <pose>0.37 .185 .65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.73 .13 .37</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="cushion1_visual">
+          <pose>0.37 .185 .65 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.73 .13 .37</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.17 .33 .41 1</ambient>
+            <diffuse>.17 .33 .41 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <static>true</static>
+      <pose>5.1775599 -0.0597954 0.0 0.0 0.0 -1.5371611</pose>
+    </model>
+    <model name="desk_lamp">
+      <link name="body">
+        <collision name="foot_collision">
+          <pose>0 0 .0125 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.21 .21 .025</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="foot_visual">
+          <pose>0 0 .0125 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.21 .21 .025</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.17 .16 .14 1</ambient>
+            <diffuse>.17 .16 .14 1</diffuse>
+          </material>
+        </visual>
+        <collision name="stem_collision">
+          <pose>0 0 0.195 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.027 .027 0.39</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="stem_visual">
+          <pose>0 0 0.195 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.027 .027 0.39</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.59 .44 .24 1</ambient>
+            <diffuse>.59 .44 .24 1</diffuse>
+          </material>
+        </visual>
+        <collision name="shade_collision">
+          <pose>0 0 0.39 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.25 .25 .21</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="shade_visual">
+          <pose>0 0 0.39 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.25 .25 .21</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.94 .78 .53 1</ambient>
+            <diffuse>.94 .78 .53 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <static>true</static>
+      <pose>6.45 .84 .767 0 0 0</pose>
+    </model>
+    <model name="lamp">
+      <link name="body">
+        <collision name="foot_collision">
+          <pose>0 0 .0125 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.21 .21 .025</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="foot_visual">
+          <pose>0 0 .0125 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.21 .21 .025</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.17 .16 .14 1</ambient>
+            <diffuse>.17 .16 .14 1</diffuse>
+          </material>
+        </visual>
+        <collision name="stem_collision">
+          <pose>0 0 0.7 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.027 .027 1.4</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="stem_visual">
+          <pose>0 0 0.7 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.027 .027 1.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.59 .44 .24 1</ambient>
+            <diffuse>.59 .44 .24 1</diffuse>
+          </material>
+        </visual>
+        <collision name="shade_collision">
+          <pose>0 0 1.4 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.25 .25 .21</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="shade_visual">
+          <pose>0 0 1.4 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.25 .25 .21</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.94 .78 .53 1</ambient>
+            <diffuse>.94 .78 .53 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <static>true</static>
+      <pose>5.42 6.89 0 0 0 0</pose>
+    </model>
+    <model name="coatrack">
+      <link name="body">
+        <collision name="foot_collision">
+          <pose>0 0 .02 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.40 .40 .04</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="foot_visual">
+          <pose>0 0 .02 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.40 .40 .04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.38 .21 .11 1</ambient>
+            <diffuse>.38 .21 .11 1</diffuse>
+          </material>
+        </visual>
+        <collision name="post_collision">
+          <pose>0 0 .875 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.06 .06 1.75</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="post_visual">
+          <pose>0 0 .875 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.06 .06 1.75</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.38 .21 .11 1</ambient>
+            <diffuse>.38 .21 .11 1</diffuse>
+          </material>
+        </visual>
+        <collision name="hooks_collision">
+          <pose>0 0 1.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.50 .04 .05</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="hooks_visual">
+          <pose>0 0 1.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.50 .04 .05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.38 .21 .11 1</ambient>
+            <diffuse>.38 .21 .11 1</diffuse>
+          </material>
+        </visual>
+        <collision name="hooks_cross_collision">
+          <pose>0 0 1.68 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.04 .48 .05</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="hooks_cross_visual">
+          <pose>0 0 1.68 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.04 .48 .05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.38 .21 .11 1</ambient>
+            <diffuse>.38 .21 .11 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <static>true</static>
+      <pose>1.38737 1.848917 0.0 0.0 0.0 0.0</pose>
+    </model>
+    <model name="potted_plant">
+      <link name="body">
+        <collision name="pot_collision">
+          <pose>0 0 .17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.34 .34 .34</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="pot_visual">
+          <pose>0 0 .17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.34 .34 .34</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.62 .26 .15 1</ambient>
+            <diffuse>.62 .26 .15 1</diffuse>
+          </material>
+        </visual>
+        <collision name="soil_collision">
+          <pose>0 0 .35 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.32 .32 .02</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="soil_visual">
+          <pose>0 0 .35 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.32 .32 .02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.13 .08 .05 1</ambient>
+            <diffuse>.13 .08 .05 1</diffuse>
+          </material>
+        </visual>
+        <collision name="stem0_collision">
+          <pose>0 0 0.73 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.018 .018 0.74</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="stem0_visual">
+          <pose>0 0 0.73 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.018 .018 0.74</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.18 .32 .11 1</ambient>
+            <diffuse>.18 .32 .11 1</diffuse>
+          </material>
+        </visual>
+        <visual name="leaves0">
+          <pose>0 0 1.1 0 0 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>.10 .08 .23</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <diffuse>.16 .42 .14 1</diffuse>
+          </material>
+        </visual>
+        <collision name="stem1_collision">
+          <pose>0.09 0.07 0.61 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.018 .018 0.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="stem1_visual">
+          <pose>0.09 0.07 0.61 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.018 .018 0.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.18 .32 .11 1</ambient>
+            <diffuse>.18 .32 .11 1</diffuse>
+          </material>
+        </visual>
+        <visual name="leaves1">
+          <pose>0.09 0.07 0.86 0.49000000000000005 0.63 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>.10 .08 .23</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <diffuse>.16 .42 .14 1</diffuse>
+          </material>
+        </visual>
+        <collision name="stem2_collision">
+          <pose>-0.08 -0.06 0.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.018 .018 0.38</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="stem2_visual">
+          <pose>-0.08 -0.06 0.55 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.018 .018 0.38</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.18 .32 .11 1</ambient>
+            <diffuse>.18 .32 .11 1</diffuse>
+          </material>
+        </visual>
+        <visual name="leaves2">
+          <pose>-0.08 -0.06 0.74 -0.42 -0.56 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>.10 .08 .23</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <diffuse>.16 .42 .14 1</diffuse>
+          </material>
+        </visual>
+        <collision name="stem3_collision">
+          <pose>-0.09 0.09 0.6599999999999999 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.018 .018 0.6</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="stem3_visual">
+          <pose>-0.09 0.09 0.6599999999999999 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.018 .018 0.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.18 .32 .11 1</ambient>
+            <diffuse>.18 .32 .11 1</diffuse>
+          </material>
+        </visual>
+        <visual name="leaves3">
+          <pose>-0.09 0.09 0.96 0.63 -0.63 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>.10 .08 .23</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <diffuse>.16 .42 .14 1</diffuse>
+          </material>
+        </visual>
+        <collision name="stem4_collision">
+          <pose>0.09 -0.1 0.58 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.018 .018 0.44</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="stem4_visual">
+          <pose>0.09 -0.1 0.58 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>.018 .018 0.44</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.18 .32 .11 1</ambient>
+            <diffuse>.18 .32 .11 1</diffuse>
+          </material>
+        </visual>
+        <visual name="leaves4">
+          <pose>0.09 -0.1 0.8 -0.7000000000000001 0.63 0</pose>
+          <geometry>
+            <ellipsoid>
+              <radii>.10 .08 .23</radii>
+            </ellipsoid>
+          </geometry>
+          <material>
+            <diffuse>.16 .42 .14 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <static>true</static>
+      <pose>8.35 -1.92 0 0 0 0</pose>
+    </model>
+    <include>
+      <name>bed_rubiks_cube</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_077_rubiks_cube</uri>
+      <pose>7.1900000 5.6200000 0.6540000 0 0 0</pose>
+    </include>
+    <include>
+      <name>bed_gelatin_box</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_009_gelatin_box</uri>
+      <pose>8.0000000 5.5800000 0.6540000 0 0 0</pose>
+    </include>
+    <include>
+      <name>bedside_table_strawberry</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_012_strawberry</uri>
+      <pose>6.2400000 6.9400000 0.7000000 0 0 0</pose>
+    </include>
+    <include>
+      <name>rc2025_shelf_sponge</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_026_sponge</uri>
+      <pose>1.4491430 -0.8410225 1.1888310 0 0 0</pose>
+    </include>
+    <include>
+      <name>rc2025_shelf_bleach_cleanser</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_021_bleach_cleanser</uri>
+      <pose>1.4123662 -0.4730703 1.2049452 0 0 0</pose>
+    </include>
+    <include>
+      <name>dishwasher_mug</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_025_mug</uri>
+      <pose>1.8360000 2.7510000 0.8810000 0 0 0</pose>
+    </include>
+    <include>
+      <name>pantry_sugar_box</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_004_sugar_box</uri>
+      <pose>4.6000011 5.2634148 0.8050000 0 0 0</pose>
+    </include>
+    <include>
+      <name>refrigerator_sugar_box</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_004_sugar_box</uri>
+      <pose>3.3310000 2.6750000 1.7410000 0 0 0</pose>
+    </include>
+    <include>
+      <name>refrigerator_master_chef_can</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_002_master_chef_can</uri>
+      <pose>3.5910000 2.9350000 1.7410000 0 0 0</pose>
+    </include>
+    <include>
+      <name>sink_sponge</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_026_sponge</uri>
+      <pose>2.8193831 3.1034675 0.7440000 0 0 0</pose>
+    </include>
+    <include>
+      <name>sink_strawberry</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_012_strawberry</uri>
+      <pose>2.4993747 3.1078955 0.7440000 0 0 0</pose>
+    </include>
+    <include>
+      <name>cabinet_mug</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_025_mug</uri>
+      <pose>1.5260000 2.7410000 0.8810000 0 0 0</pose>
+    </include>
+    <include>
+      <name>office_desk_1_orange</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_017_orange</uri>
+      <pose>6.7202430 0.1087671 0.7730000 0 0 0</pose>
+    </include>
+    <include>
+      <name>tv_stand_rubiks_cube</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_077_rubiks_cube</uri>
+      <pose>4.2792017 -2.0100009 0.4990000 0 0 0</pose>
+    </include>
+    <include>
+      <name>tv_stand_gelatin_box</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_009_gelatin_box</uri>
+      <pose>4.6392023 -2.1599995 0.4990000 0 0 0</pose>
+    </include>
+    <include>
+      <name>storage_rack_tuna_fish_can</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_007_tuna_fish_can</uri>
+      <pose>8.5355727 4.4270702 0.8080000 0 0 0</pose>
+    </include>
+    <include>
+      <name>storage_rack_potted_meat_can</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_010_potted_meat_can</uri>
+      <pose>8.5255714 4.0670703 0.8080000 0 0 0</pose>
+    </include>
+    <include>
+      <name>side_table_pudding_box</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_008_pudding_box</uri>
+      <pose>8.1018425 2.6754801 0.7010000 0 0 0</pose>
+    </include>
+    <include>
+      <name>sofa_rubiks_cube</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_077_rubiks_cube</uri>
+      <pose>5.0655101 0.2966381 0.4660000 0 0 0</pose>
+    </include>
+    <include>
+      <name>sofa_gelatin_box</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_009_gelatin_box</uri>
+      <pose>5.1000535 -0.4326127 0.4660000 0 0 0</pose>
+    </include>
+    <include>
+      <name>bookshelf_dice</name>
+      <static>false</static>
+      <uri>file:///home/oscar/gz_models/ycb_062_dice</uri>
+      <pose>8.1000000 1.9900000 0.8060000 0 0 0</pose>
+    </include>
+  </world>
+</sdf>
