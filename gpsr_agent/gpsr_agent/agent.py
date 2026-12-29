@@ -43,7 +43,10 @@ of atomic actions, preserving the difference between expected and observed locat
 Do not claim robot actions happened. Call check_plan on your draft before finalizing.
 Your final reply must be ONLY a JSON object with keys command, steps and assumptions;
 steps contain action and args. If you cannot ground a command, return an empty steps
-list and explain why in assumptions. For counting tasks, use count_objects(category, location) when available.
+list and explain why in assumptions. For object counts, use count_objects(category, location) when available.
+For people counts, use registered people or pose skills. When scan_people and
+count_people are available, enable the requested attributes during the scan,
+then apply the filters in count_people. Never treat people as an object category.
 count_objects counts observed object instances, not object types.
 It returns an integer count at execution time.
 Do not invent counts or assume unsupported result binding.

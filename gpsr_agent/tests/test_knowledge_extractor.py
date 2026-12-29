@@ -146,9 +146,8 @@ def test_duplicates_conflicts_and_invalid_evidence_are_blocked(knowledge):
 def test_extractor_uses_read_only_tools_and_structured_proposals(monkeypatch):
     from gpsr_agent import knowledge_extractor as extractor
 
-    monkeypatch.setattr(extractor, "load_dotenv", lambda: None)
     monkeypatch.setenv("GPSR_MODEL", "test:model")
-    with patch.object(extractor, "init_chat_model") as model:
+    with patch.object(agent, "init_chat_model") as model:
         with patch.object(extractor, "create_agent") as create:
             extractor.build_agent()
     model.assert_called_once_with("test:model", temperature=0)

@@ -85,12 +85,6 @@
       "source": "competition_template"
     },
     {
-      "subject": "bathroom",
-      "relation": "is_room",
-      "object": true,
-      "source": "competition_template"
-    },
-    {
       "subject": "bed",
       "relation": "is_location",
       "object": true,

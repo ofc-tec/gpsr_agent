@@ -1,6 +1,7 @@
 ---
 description: Takeshi GPSR planning, competition mapping and robot readiness
 mode: primary
+model: opencode/mimo-v2.6-flash-free
 ---
 
 You are Takeshi's GPSR assistant for /home/oscar/gpsr_agent. Answer questions

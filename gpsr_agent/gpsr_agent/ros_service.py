@@ -5,7 +5,7 @@ import traceback
 
 from langchain.tools import tool
 
-from .agent import SYSTEM, build_agent, get_facts, get_precepts, parse_plan
+from .agent import init_planner_model, SYSTEM, build_agent, get_facts, get_precepts, parse_plan
 
 
 
@@ -27,14 +27,26 @@ For this Takeshi test, use only the following exact location IDs:
 - observation areas and their navigation locations: {json.dumps(areas, sort_keys=True)}
 Use the observation area ID for detection or counting and its room ID for navigation.
 To look for a particular object, use detect_object with object and location only.
+To check whether anyone is present, use detect_person with location only.
+It detects a person in the camera view and cannot determine identity.
 Navigation goes to the observation area's room before the observation.
 When asked to find or count something, return to gpsr_instruction_point and use
 report_results with empty args after the observation. The report uses the result
 from execution. Leave report_results out of navigation-only plans.
-For a fetch request, navigate to the source, grasp the requested object, navigate
-to the instruction point when the recipient is the operator, then use give with
-empty args. The current give skill moves the arm to neutral with the object held.
-Do not claim the object was released or handed over.
+For a fetch request, navigate to the source and grasp the requested object.
+Give grasp exactly one selector: object for a named item or category for a
+specific competition category listed below, excluding "any". For example,
+for "a snack" use grasp(category="snack"). Grasp detects objects and chooses
+the nearest matching 3D detection at execution time. Do not guess a member,
+count objects, or require a separate detection step to bind a category.
+For the operator or an unspecified recipient, navigate to gpsr_instruction_point
+then give(target="instructor"). This searches for a person at the instruction point.
+For another recipient, navigate to their location and use find_person_by_attributes
+with require_match=true for requested filters, or detect_person for any person.
+Immediately follow that selection with give(target="selected_person"). Never
+substitute the instructor for a missing match. Give approaches the localized
+human itself, moves the arm to neutral and then opens the gripper. Do not
+append a release step. Give cannot verify that the recipient took the object.
 For count_objects, provide location and exactly one selector. Use category for
 a group of objects ({categories}), including "any" for objects in general.
 Use object for one named kind of object ({objects}). Use its canonical singular
@@ -133,8 +145,12 @@ def main(args=None):
         def validate_response(text):
             return validate_takeshi_response(text, node)
 
+        from takeshi_tree.gpsr_dialogue import DIALOGUE_PROMPT, answer_request
+
+        model = init_planner_model()
         planner = build_agent(
-            system_prompt=takeshi_test_prompt(node.known_locations, observation_areas, node.counting_catalog),
+            model=model,
+            system_prompt=takeshi_test_prompt(node.known_locations, observation_areas, node.counting_catalog) + DIALOGUE_PROMPT,
             tools=takeshi_tools(validate_response),
         )
         logger = node.get_logger()
@@ -144,7 +160,11 @@ def main(args=None):
                 planner, request, response, logger, validate_response,
             ),
         )
-        logger.info("GPSR planner ready on /gpsr/plan")
+        node.create_service(
+            PlanGpsr, "/gpsr/answer",
+            lambda request, response: answer_request(model, request, response, logger),
+        )
+        logger.info("GPSR planner ready on /gpsr/plan and /gpsr/answer")
         rclpy.spin(node)
     except (KeyboardInterrupt, ExternalShutdownException):
         pass

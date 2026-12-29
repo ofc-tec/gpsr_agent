@@ -1,6 +1,5 @@
 """Extract proposals from plan feedback; only humans can approve knowledge writes."""
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -8,13 +7,11 @@ from tempfile import NamedTemporaryFile
 from typing import Literal
 from uuid import uuid4
 
-from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain.agents.structured_output import ToolStrategy
-from langchain.chat_models import init_chat_model
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from .agent import get_capabilities, get_facts, get_precepts
+from .agent import get_capabilities, get_facts, get_precepts, init_planner_model
 from .context import DEFAULT_KNOWLEDGE, load_facts, load_json
 
 EVALUATIONS = DEFAULT_KNOWLEDGE.parent / "evaluations.jsonl"
@@ -104,8 +101,7 @@ def read_evaluations(path: Path = EVALUATIONS) -> list[dict]:
 
 
 def build_agent():
-    load_dotenv()
-    model = init_chat_model(os.getenv("GPSR_MODEL", "openai:gpt-5-mini"), temperature=0)
+    model = init_planner_model()
     return create_agent(
         model=model,
         tools=[get_facts, get_precepts, get_capabilities],
